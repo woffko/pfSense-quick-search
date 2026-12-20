@@ -388,10 +388,10 @@
         <div id="qs-top">
           <input id="qs-input" type="search" placeholder="${PH_BASE_LABEL}..." autocomplete="off">
           <label id="qs-whole">
-            <div class="qs-checkbox-wrap">
+            <span class="qs-checkbox-wrap">
               <input type="checkbox" id="qs-whole-cb">
               <span>${escapeHtml('Whole words only')}</span>
-            </div>
+            </span>
           </label>
           <button id="qs-action" title="${escapeHtml('Rebuild index')}" aria-label="${escapeHtml('Rebuild index')}">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -614,7 +614,13 @@
   }
 
   function handleKey(e){
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    // Ctrl+K (Cmd+K on macOS) toggles the search overlay. e.code matches the
+    // physical K key in any layout (e.g. Cyrillic), e.key keeps it working on
+    // Dvorak/Colemak. Shift and Alt are excluded so Ctrl+Shift+K (Firefox
+    // web console) and AltGr combinations keep their usual meaning.
+    const isK = e.code === 'KeyK' ||
+      (typeof e.key === 'string' && e.key.toLowerCase() === 'k');
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && isK) {
       e.preventDefault();
       toggleOverlay();
       return;

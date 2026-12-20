@@ -81,6 +81,8 @@ pkg delete pfsense-quicksearch
 2. Press **Enter** or click **Find**.
 3. Pick a result from the dropdown to navigate.
 
+**Shortcut:** press **Ctrl+K** (**Cmd+K** on macOS) on any GUI page to open or close the search.
+
 **Tip:** Results are page-level (deduplicated by target path) and show the friendly NAME of a page when available.
 
 ---
